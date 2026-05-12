@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Priya 🎂</title>
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+      overflow:hidden;
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:400px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      border-radius:25px;
+      padding:35px 25px;
+      text-align:center;
+      color:white;
+      box-shadow:0 8px 30px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    .emoji{
+      font-size:70px;
+      margin-bottom:15px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    h1{
+      font-size:2.2rem;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .name{
+      color:#fff700;
+      text-shadow:0 0 10px rgba(255,255,255,0.8);
+    }
+
+    p{
+      font-size:1rem;
+      line-height:1.7;
+      margin-top:15px;
+      color:#fdfdfd;
+    }
+
+    .btn{
+      margin-top:25px;
+      padding:14px 28px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#ff4f81;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#ff4f81;
+      color:white;
+    }
+
+    .footer{
+      margin-top:20px;
+      font-size:0.9rem;
+      opacity:0.9;
+    }
+
+    @media(max-width:480px){
+      h1{
+        font-size:1.8rem;
+      }
+
+      .emoji{
+        font-size:60px;
+      }
+
+      p{
+        font-size:0.95rem;
+      }
+
+      .card{
+        padding:30px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="emoji">🎂</div>
+
+    <h1>Happy Birthday <br><span class="name">Priya 💖</span></h1>
+
+    <p>
+      May your special day be filled with happiness, love,
+      laughter, and unforgettable memories.  
+      Wishing you endless smiles and all the success in life! ✨🥳
+    </p>
+
+    <button class="btn" onclick="startCelebration()">
+      Celebrate 🎉
+    </button>
+
+    <div class="footer">
+      Made with ❤️ for Priya
+    </div>
+  </div>
+
+  <script>
+    // Auto Confetti on Load
+    window.onload = () => {
+      startCelebration();
+    };
+
+    function startCelebration() {
+
+      var duration = 5 * 1000;
+      var animationEnd = Date.now() + duration;
+
+      var defaults = {
+        startVelocity: 30,
+        spread: 360,
+        ticks: 60,
+        zIndex: 999
+      };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      var interval = setInterval(function() {
+        var timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval);
+        }
+
+        var particleCount = 50 * (timeLeft / duration);
+
+        confetti(Object.assign({}, defaults, {
+          particleCount,
+          origin: {
+            x: randomInRange(0.1, 0.3),
+            y: Math.random() - 0.2
+          }
+        }));
+
+        confetti(Object.assign({}, defaults, {
+          particleCount,
+          origin: {
+            x: randomInRange(0.7, 0.9),
+            y: Math.random() - 0.2
+          }
+        }));
+
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
